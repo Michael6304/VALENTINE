@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Montserrat:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(#ffe6f0, #ffd6e8);
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Sacramento', cursive;
+  font-size: 3rem;
+  color: #ff3366;
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: all 1s ease;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 1s ease;
+}
+
+/* Memory section */
+#memory {
+  display: none;
+  margin-top: 50px;
+}
+
+.memory-item {
+  margin: 30px 0;
+  color: #ff4d88;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.memory-item img {
+  width: 160px;
+  margin-top: 12px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Question section */
+#question {
+  display: none;
+  margin-top: 60px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff3366;
+  color: white;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #ccc;
+  color: #333;
+  position: absolute;
+}
+
+/* Celebration */
+#celebrate {
+  display: none;
+  font-size: 2rem;
+  color: #ff3366;
+  margin-top: 60px;
+  line-height: 1.5;
+}
+
+/* Scroll hint */
+#scrollHint {
+  margin-top: 25px;
+  color: #ff6699;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: #ff3366;
+  transform: rotate(-45deg);
+  animation: float 5s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ff3366;
+  border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: 10px; top: 0; }
+
+@keyframes float {
+  0% { opacity: 1; }
+  100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="loveSong">
+  <source src="Jason_Dy_-_Be_My_Lady_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
+
+<h1 id="intro">Hey Louinsa…</h1>
+<p id="subIntro">I have a question for you 💖</p>
+<p id="scrollHint">Scroll down 💕</p>
+
+<!-- Memories -->
+<div id="memory">
+  <div class="memory-item">
+    Remember the fashion show? 😊<br>
+    <img src="WhatsApp Image 2026-02-02 at 17.32.17.jpeg">
+  </div>
+
+  <div class="memory-item">
+    Took way too many pictures 😂<br>
+    <img src="WhatsApp Image 2026-02-02 at 17.32.18.jpeg">
+  </div>
+
+  <div class="memory-item">
+    Will you be my Valentine? ❤️<br>
+    <img src="fashion.jpeg">
+  </div>
+</div>
+
+<!-- Question -->
+<div id="question">
+  <h1>Will you be my Valentine?</h1><br>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😅</button>
+</div>
+
+<!-- Celebration -->
+<div id="celebrate">
+  Baby girl!! 💕<br>
+  You just made me the happiest person alive 😘
+</div>
+
+<script>
+// Intro animation
+window.onload = () => {
+  setTimeout(() => {
+    intro.style.opacity = 1;
+    intro.style.transform = 'translateY(0)';
+  }, 500);
+
+  setTimeout(() => {
+    subIntro.style.opacity = 1;
+    subIntro.style.transform = 'translateY(0)';
+  }, 1500);
+
+  setTimeout(() => {
+    memory.style.display = 'block';
+  }, 3000);
+
+  setTimeout(() => {
+    question.style.display = 'block';
+    noBtn.style.left = '50%';
+    noBtn.style.top = '70%';
+    noBtn.style.transform = 'translate(-50%, -50%)';
+  }, 6000);
+};
+
+// Yes button
+yesBtn.onclick = () => {
+  question.style.display = 'none';
+  celebrate.style.display = 'block';
+  loveSong.volume = 0.4;
+  loveSong.play();
+  spawnHearts();
+};
+
+// No button runs away
+noBtn.addEventListener('mousemove', () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+noBtn.onclick = () => alert("Wrong option 😜");
+
+// Hearts
+function spawnHearts() {
+  for (let i = 0; i < 35; i++) {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
